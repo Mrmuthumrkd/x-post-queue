@@ -1,0 +1,79 @@
+name: X Post Queue Check & Optional API Poster
+
+on:
+  push:
+    paths:
+      - "queue.json"
+      - "autopost.py"
+      - "test_autopost.py"
+  # Optional paid X API v2 cron schedule — uncomment ONLY after adding X API secrets + credits:
+  # schedule:
+  #   - cron: "30 4 * * *"  # 10:00 AM IST
+  #   - cron: "30 9 * * *"  # 3:00 PM IST
+  #   - cron: "0 15 * * *"  # 8:30 PM IST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview next post without calling X API"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests & validate queue
+        run: |
+          python -m unittest test_autopost.py
+          python autopost.py --validate
+
+  post:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run auto-poster
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            python autopost.py --dry-run
+          else
+            python autopost.py
+          fi
+
+      - name: Commit updated queue state
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run != true }}
+        run: |
+          git diff --quiet queue.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add queue.json
+          git commit -m "chore: mark queued X post as published"
+          git push
