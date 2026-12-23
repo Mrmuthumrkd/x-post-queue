@@ -1,0 +1,102 @@
+[
+  {
+    "id": "post-20261223-live-001",
+    "pillar": "Top 100 Crypto Chart Analysis",
+    "text": "BTC just flashed a textbook fakeout warning below $50K.\n\nAfter spiking to ~$49.5K on short liquidations + Anthropic's quantum-security notes, BTC pulled back near $47K.\n\nBullish break: hold above $50K (next: $53.2K).\nFakeout risk: lose $45K toward $40K.\n\nRSI ~41. NFA. #Bitcoin",
+    "visual_idea": "BTCUSDT 4H/1D chart marking $49.5K-$50K rejection zone, $53.2K breakout target, $45K support, and RSI ~41.",
+    "reply_hint": "Reply early on BTC/quantum-research threads with the $50K breakout vs $45K fakeout setup.",
+    "posted": false,
+    "posted_at": null,
+    "tweet_id": null
+  },
+  {
+    "id": "post-20261224-001",
+    "pillar": "Web3 × Hardware",
+    "text": "Every DePIN network has one hidden bottleneck: hardware security.\n\nIf a $15 sensor node can spoof readings, the tokenomics collapse.\n\nSecure elements (ATECC608) + signed telemetry at the MCU level separate real infra from vaporware.\n\nWhich DePIN hardware gets this right?",
+    "visual_idea": "Simple block diagram: Sensor -> MCU (ESP32) -> Secure Element (ATECC608 signing) -> Onchain Proof.",
+    "reply_hint": "Reply to DePIN builders with how hardware attestation prevents Sybil attacks.",
+    "posted": false,
+    "posted_at": null,
+    "tweet_id": null
+  },
+  {
+    "id": "post-20261224-002",
+    "pillar": "Power Electronics × AI",
+    "text": "AI data centers and Bitcoin mines face the same physics wall: power density.\n\nSwapping silicon MOSFETs for GaN and SiC shrinks converters, slashes switching losses, and cuts megawatts of waste heat.\n\nThe next bottleneck in tech isn't just code—it's watts per rack.",
+    "visual_idea": "Side-by-side comparison table: Silicon MOSFET vs SiC vs GaN (switching frequency, voltage, efficiency).",
+    "reply_hint": "Engage on threads about AI cluster power shortages or cooling efficiency.",
+    "posted": false,
+    "posted_at": null,
+    "tweet_id": null
+  },
+  {
+    "id": "post-20261224-003",
+    "pillar": "Web3 × Future Tech",
+    "text": "Post-quantum crypto security just stopped being theoretical.\n\nThis month, US agencies pushed faster post-quantum encryption—and Ethereum doubled its protocol security team to prepare hash-based signatures.\n\nHardware wallets and silicon have to upgrade too, not just chains.",
+    "visual_idea": "Comparison graphic: Current ECDSA signatures vs Post-Quantum hash-based signatures (key size, hardware signing impact, quantum risk).",
+    "reply_hint": "Reply to Ethereum, Bitcoin, or hardware wallet security threads on why secure elements need PQ-ready firmware/silicon.",
+    "posted": false,
+    "posted_at": null,
+    "tweet_id": null
+  },
+  {
+    "id": "post-20261225-001",
+    "pillar": "Electronics × Web3",
+    "text": "Why RISC-V matters for crypto hardware wallets:\n\nClosed silicon forces you to trust a vendor's datasheet.\nOpen-source instruction sets let engineers audit the compute stack down to the gates.\n\nReal self-custody eventually starts at the transistor level, not the app store. #RISCV",
+    "visual_idea": "Layered trust stack graphic: UI -> Firmware -> Bootloader -> ISA (RISC-V) -> Silicon.",
+    "reply_hint": "Join discussions on hardware wallet security audits and open silicon.",
+    "posted": false,
+    "posted_at": null,
+    "tweet_id": null
+  },
+  {
+    "id": "post-20261225-002",
+    "pillar": "Electrical Engineering",
+    "text": "Most PCB noise problems aren't fixed by adding random capacitors.\n\nThey're fixed by shrinking current return loops.\n\nHigh-di/dt traces over a broken ground plane turn your board into an accidental RF antenna—before firmware even runs.",
+    "visual_idea": "2-panel PCB layout drawing: good continuous ground plane vs bad split plane return loop.",
+    "reply_hint": "Reply to hardware debugging posts with practical EMI/grounding checks.",
+    "posted": false,
+    "posted_at": null,
+    "tweet_id": null
+  },
+  {
+    "id": "post-20261225-003",
+    "pillar": "Future Tech",
+    "text": "Copper traces are hitting a physics wall inside AI racks.\n\nMoving data a few meters electrically burns serious energy in heat and attenuation.\n\nSilicon photonics turns interconnects into light—lower latency, way less loss.\n\nThe future of computing is increasingly optical.",
+    "visual_idea": "Simple graphic comparing copper DAC power loss vs optical interconnect reach at high bandwidth.",
+    "reply_hint": "Engage on semiconductor/NVIDIA/optical networking announcements.",
+    "posted": false,
+    "posted_at": null,
+    "tweet_id": null
+  },
+  {
+    "id": "post-20261226-001",
+    "pillar": "Web3 × Crypto",
+    "text": "Explaining zero-knowledge proofs to an electronics engineer:\n\nImagine proving your logic circuit outputs 1 for a valid key—without showing your schematic or letting anyone probe the input pins.\n\nSame idea, just arithmetic circuits instead of copper traces.",
+    "visual_idea": "Black-box IC chip diagram labeled 'ZK Circuit' with hidden inputs and a single 'VALID' pin.",
+    "reply_hint": "Share on ZK engineering threads to bridge software and hardware builders.",
+    "posted": false,
+    "posted_at": null,
+    "tweet_id": null
+  },
+  {
+    "id": "post-20261226-002",
+    "pillar": "Electronics × Edge AI",
+    "text": "Not every AI workload needs a cloud GPU.\n\nTinyML models on low-power microcontrollers can detect motor bearing faults, grid anomalies, or battery drift right at the sensor—milliwatts instead of kilowatts.\n\nOver LoRaWAN, you only transmit the alert, not raw noise.",
+    "visual_idea": "Pipeline graphic: Vibration sensor -> MCU (TinyML anomaly check) -> LoRaWAN alert packet.",
+    "reply_hint": "Reply to IoT / industrial automation posts about edge inference power budgets.",
+    "posted": false,
+    "posted_at": null,
+    "tweet_id": null
+  },
+  {
+    "id": "post-20261226-003",
+    "pillar": "Energy × Future Tech",
+    "text": "The biggest myth about battery breakthroughs:\nEnergy density alone doesn't win.\n\nA real winner must survive fast charging, thermal runaway, cycle life, and cheap manufacturing at gigawatt scale.\n\nThat's why LFP keeps dominating while flashier chemistries wait in labs.",
+    "visual_idea": "Radar chart comparing LFP, NMC, and Solid-State on safety, cost, cycle life, and energy density.",
+    "reply_hint": "Engage on EV, BMS, or grid-storage discussions with real manufacturing tradeoffs.",
+    "posted": false,
+    "posted_at": null,
+    "tweet_id": null
+  }
+]
